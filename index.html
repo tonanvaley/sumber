@@ -1,0 +1,179 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Сумбер</title>
+<meta name="apple-mobile-web-app-title" content="Сумбер"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0e2830">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#201936;color:#fff4db;font:16px system-ui;text-align:center}main{max-width:440px;margin:auto;padding:max(15px,env(safe-area-inset-top)) 16px 30px}header,.row{display:flex;justify-content:space-between;align-items:center}header{font-weight:bold;font-size:13px;color:#ffcb98}h1{font: bold 34px Georgia;margin:12px 0}button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.94)}#room{width:100%;padding:0;position:relative;display:block}svg{display:block;width:100%;border-radius:29px}#say{position:absolute;top:6%;left:8%;width:84%;padding:10px;background:#fff2dc;color:#47253e;font-weight:650;font-size:14px;border-radius:20px;box-shadow:0 4px #40204433}#say:after{content:'';position:absolute;bottom:-8px;left:48%;border:5px solid transparent;border-top:6px solid #fff2dc}#kit{transform-origin:180px 275px;animation:breathe 3s ease-in-out infinite} @keyframes breathe{50%{transform:scale(1.015,.975)}}@keyframes blink{47%,53%{transform:scaleY(1)}50%{transform:scaleY(.08)}}#eyes{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}#snow{animation:fall 5s linear infinite}@keyframes fall{to{transform:translateY(60px)}}.row{gap:9px;margin:15px 0}.row>*{flex:1;font-size:13px;font-weight:650}i{display:block;background:#49395d;height:8px;margin-top:8px;border-radius:10px;overflow:hidden}b{display:block;height:100%;background:#ffb378;border-radius:9px;transition:width .4s}.row button{background:#463357;border-radius:19px;padding:12px 0;box-shadow:0 4px #110f25}.row button span{display:block;font-size:31px;margin-bottom:5px}#mail{width:100%;background:#ffcb9c;color:#482542;border-radius:17px;font-weight:bold;padding:16px;margin-top:5px}small{display:block;color:#cebbd9;margin-top:15px;font-size:12px}dialog{border:none;background:#fff2dc;color:#512940;border-radius:25px;padding:22px;width:min(90%,375px)}dialog::backdrop{background:#130e29ca}p{font:22px/1.35 Georgia;min-height:120px}dialog button{background:#edc8af;border-radius:18px;padding:12px}button:disabled{opacity:.35}
+#gift{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:6px 0;color:#ffdbc1;font-size:13px}#hearts{letter-spacing:4px;font-size:24px;color:#ff8895}#special{display:inline-block}#special.ready{animation:pulse 1s infinite alternate;color:#ffcf77}@keyframes pulse{to{transform:scale(1.35)}}#food[open] svg{width:80%;margin:auto;animation:serve .6s ease-out}@keyframes serve{from{transform:translateY(50px) scale(.5)}}#food p{min-height:0;font-size:19px;margin:12px 0}#food button{background:#92394a;color:white}#pirate{cursor:pointer}h1{margin:6px 0} .row{margin:10px 0}#say{top:4%}
+body{background:radial-gradient(ellipse at top,#20554f,#0e2830 75%) fixed;color:#fff4db}
+h1{font-size:30px;color:#ffe1a6}h1:before,h1:after{content:"✦";font-size:17px;margin:0 16px;vertical-align:middle}
+header{color:#ffe0a6}small{color:#c1dfd1}#room{box-shadow:0 0 0 2px #dcac62,0 6px 18px #011b20}
+#say{top:9%;font-size:13px;padding:7px 4px;line-height:16px}
+.row button{background:#23544e;box-shadow:inset 0 0 0 1px #47766a,0 3px #081e21}
+i{background:#36575b}#mail{background:repeating-linear-gradient(45deg,#c03c48 0 8px,#ffe9cc 8px 16px,#276655 16px 24px,#ffe9cc 24px 32px);border:4px solid transparent;box-shadow:inset 0 0 0 60px #fff0cf;color:#80233c;padding:12px}
+#letter{background:#fff5da;color:#4b2c26;box-shadow:inset 0 0 0 5px #fff5da,inset 0 0 0 6px #ca9957;max-height:88dvh}
+#num{color:#8e2738}#num:before,#num:after{content:' ✶ ';color:#b88535}#note{font:20px/1.4 Georgia;min-height:auto;overflow-wrap:anywhere}#tom{font-size:13px}#letter .row{margin:18px 0;color:#ffefc9}#letter em{color:#962b38}
+.light{animation:light 1.8s alternate infinite}@keyframes light{from{opacity:.52}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.pe{transform-box:fill-box;transform-origin:center}#say{top:8%;line-height:15px;padding:6px;overflow-wrap:anywhere}#say.punk{background:#ffde73;color:#411631;font-weight:900}#say.punk:after{border-top-color:#ffde73;left:12%}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% 24%,#24605a 0%,#113c39 41%,#071f27 90%);font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(15px + env(safe-area-inset-bottom));max-width:422px}
+header{font-size:12px;letter-spacing:.3px}#score{color:#ffbbaf}
+h1{font: bold 32px Georgia;margin:2px 0 14px;letter-spacing:1px;color:#fff0cd;text-shadow:0 2px 3px #082d31}
+h1:before,h1:after{color:#ffbe68}
+#room{box-shadow:0 0 0 2px #edca82,0 0 0 5px #103331,0 12px 24px #051e2388}
+#say{width:78%;left:11%;top:9.5%;font-size:14px;line-height:16px;box-shadow:0 3px 0 #a86947,0 5px 12px #1a142a33;color:#43283c}
+#room+.row{margin:19px 4px 15px;gap:14px}
+i{height:7px;background:#071d23;box-shadow:0 1px #47817b}b{box-shadow:inset 0 2px #ffffff38;transition:width .25s}
+main .row button{background:linear-gradient(#34665a,#224f47);border:1px solid #61917c;box-shadow:inset 0 1px #ffffff24,0 4px #09272b;border-radius:17px;padding:10px 0;color:#fff5db}
+main .row button span{font-size:27px;filter:drop-shadow(0 3px 2px #09272b66)}
+#gift{margin:9px 0 4px}#hearts{color:#ff9297;text-shadow:0 2px #882f41}
+#mail{border-radius:13px;box-shadow:inset 0 0 0 58px #fff0d2,0 5px 12px #061c21aa}
+#letter{background:repeating-linear-gradient(0deg,#b7863910 0 1px,transparent 1px 28px),#fff5dc;border-radius:15px;padding:28px 23px 23px}
+#note{font:20px/28px Georgia;text-align:left}#letter em{display:block;text-align:right;font:italic 19px Georgia}#tom{color:#78554d}
+@media(max-height:740px){main{max-width:368px}h1{font-size:25px;margin-bottom:10px}main .row button{padding:6px 0}#gift{padding:2px}small{margin-top:9px}}
+</style>
+<main><header><span id=day></span><span id=score></span></header><h1>Сумбер</h1>
+<button id=room aria-label="Погладить котенка"><svg viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="fur" x2=".25" y2="1"><stop stop-color="#393549"/><stop offset=".55" stop-color="#201f30"/><stop offset="1" stop-color="#121220"/></linearGradient><linearGradient id="wool" x2="0" y2="1"><stop stop-color="#ff7372"/><stop offset="1" stop-color="#b72244"/></linearGradient><linearGradient id=sky x2="0" y2="1"><stop stop-color="#17264b"/><stop offset="1" stop-color="#749ab3"/></linearGradient><pattern id=flakes width="81" height="60" patternUnits="userSpaceOnUse"><g fill="white"><circle cx="7" cy="12" r="2"/><circle cx="49" cy="33" r="1.5"/><circle cx="69" cy="8" r="1"/></g></pattern><g id=house><path fill="#423858" d="M0 0h62v130H0z"/><path stroke="#ffce88" stroke-width="12" stroke-dasharray="14 12" d="M14 12v82M45 25v70"/><path stroke="#efdeef" stroke-width="7" d="M-3 0H65"/></g></defs>
+<path fill="url(#sky)" d="M0 0H360V330H0z"/><circle fill="url(#glow)" cx="304" cy="92" r="56"/><circle fill="#ffe5ab" cx="304" cy="92" r="24"/>
+<use href="#house" x="-14" y="126"/><use href="#house" x="48" y="160"/><use href="#house" x="245" y="164"/><use href="#house" x="311" y="139"/>
+<rect id="snow" y="-60" width="360" height="290" fill="url(#flakes)"/>
+<path stroke="#663d54" stroke-width="11" d="M90 0V225M270 0V225M0 216H360"/><path fill="#b67264" d="M0 222H360V330H0z"/><ellipse cx="180" cy="274" rx="161" ry="43" fill="#7c253d"/><ellipse cx="180" cy="268" rx="158" ry="39" fill="#bc374e"/><ellipse cx="180" cy="266" rx="138" ry="30" fill="none" stroke="#ffc2a2" stroke-width="3" stroke-dasharray="7 7"/>
+<defs><radialGradient id="glow"><stop stop-color="#fff5a2" stop-opacity=".85"/><stop offset="1" stop-color="#ffb332" stop-opacity="0"/></radialGradient>
+<g id="star"><circle r="23" fill="url(#glow)"/><path fill="#ffe38b" d="M0 -13L4 -4L13 -3L6 3L8 12L0 7L-8 12L-6 3L-13 -3L-4 -4Z"/></g></defs>
+<path d="M-5 0Q180 35 365 0" fill="none" stroke="#132321" stroke-width="3"/>
+<g transform="translate(316 111)"><path d="M-7 94h14v33h-14" fill="#61343a"/>
+<path d="M0 0L-26 41H-16L-40 76H-27L-51 108Q0 122 51 108L27 76H40L16 41H26Z" fill="#104239" stroke="#092e2c" stroke-width="3"/>
+<path d="M0 0L-26 41Q0 51 26 41ZM-18 50L-40 76Q0 89 40 76L22 56Q0 64 -18 50" fill="#246453"/>
+<path d="M-18 31Q0 53 20 33M-31 63Q0 87 30 63M-42 97Q0 119 42 97" fill="none" stroke="#ffca65" stroke-width="2"/>
+<use href="#star"/></g>
+<g transform="translate(292 216)"><rect width="35" height="32" fill="#e94d56"/><path d="M17 0V32M0 9H35" stroke="#ffdb8d" stroke-width="5"/><path d="M17 0Q-4 -18 7 0H27Q38 -18 17 0" fill="none" stroke="#ffdb8d" stroke-width="3"/></g>
+<path fill="#f3bd62" d="M323 227h28v23h-28Z"/><path stroke="#b72c42" stroke-width="5" d="M337 227v23m-14-16h28"/>
+<g transform="translate(12 9.255555555555556)" class="light" style="animation-delay:-0.0s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffdc71"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(33 12.828472222222222)" class="light" style="animation-delay:-0.41s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#fa5a69"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(54 15.924999999999999)" class="light" style="animation-delay:-0.82s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#8af1d5"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(75 18.54513888888889)" class="light" style="animation-delay:-1.23s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffefbf"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(96 20.68888888888889)" class="light" style="animation-delay:-1.64s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffdc71"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(117 22.356250000000003)" class="light" style="animation-delay:-0.0s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#fa5a69"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(138 23.54722222222222)" class="light" style="animation-delay:-0.41s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#8af1d5"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(159 24.261805555555558)" class="light" style="animation-delay:-0.82s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffefbf"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(180 24.5)" class="light" style="animation-delay:-1.23s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffdc71"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(201 24.261805555555554)" class="light" style="animation-delay:-1.64s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#fa5a69"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(222 23.54722222222222)" class="light" style="animation-delay:-0.0s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#8af1d5"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(243 22.356249999999996)" class="light" style="animation-delay:-0.41s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffefbf"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(264 20.68888888888889)" class="light" style="animation-delay:-0.82s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffdc71"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(285 18.545138888888893)" class="light" style="animation-delay:-1.23s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#fa5a69"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(306 15.925)" class="light" style="animation-delay:-1.64s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#8af1d5"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(327 12.828472222222222)" class="light" style="animation-delay:-0.0s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffefbf"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(348 9.255555555555555)" class="light" style="animation-delay:-0.41s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffdc71"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(313 136)" class="light" style="animation-delay:-0.82s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#fa5a69"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(326 150)" class="light" style="animation-delay:-1.23s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#8af1d5"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(299 150)" class="light" style="animation-delay:-1.64s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffefbf"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(314 164)" class="light" style="animation-delay:-0.0s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffdc71"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(339 171)" class="light" style="animation-delay:-0.41s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#fa5a69"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(295 177)" class="light" style="animation-delay:-0.82s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#8af1d5"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(321 185)" class="light" style="animation-delay:-1.23s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffefbf"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(301 201)" class="light" style="animation-delay:-1.64s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#ffdc71"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(345 205)" class="light" style="animation-delay:-0.0s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#fa5a69"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g transform="translate(330 213)" class="light" style="animation-delay:-0.41s"><circle r="12" fill="url(#glow)"/><circle r="4" fill="#8af1d5"/><circle r="1.3" cx="-1" cy="-1" fill="white"/></g><g opacity=".36" fill="#401529"><ellipse cx="186" cy="279" rx="84" ry="13"/><ellipse cx="310" cy="250" rx="44" ry="4"/></g><g id="kit" stroke="#100f1c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#20202c" d="M220 258Q288 280 289 223C290 195 262 197 263 221Q267 245 225 234Z"/>
+<ellipse cx="180" cy="223" rx="65" ry="59" fill="url(#fur)"/><ellipse cx="180" cy="243" rx="40" ry="33" fill="#30303e" stroke="none"/>
+<g fill="#30303e"><ellipse cx="144" cy="266" rx="24" ry="16"/><ellipse cx="216" cy="266" rx="24" ry="16"/></g>
+<path fill="#cf405a" d="M197 199L228 192L247 244L219 253Z"/><rect x="113" y="184" width="134" height="32" rx="15" fill="url(#wool)"/>
+<path fill="url(#fur)" d="M98 141Q92 69 113 78L155 104Q180 98 205 104L247 78Q268 69 262 141C303 232 57 232 98 141Z"/>
+<path stroke="none" fill="#995762" d="M109 126L110 91L137 108ZM251 126L250 91L223 108Z"/>
+<path stroke="#353443" stroke-width="8" d="M166 107l3 11m11-12v17m14-16l-3 11"/>
+<ellipse cx="180" cy="175" rx="42" ry="24" fill="#30303e" stroke="none"/>
+<g stroke="#ffda91" stroke-width="2" fill="none"><path d="M124 207h112M124 211h112M215 214l11 6-5 12 12 6 5-12-12-6M220 246l22-8"/></g>
+<path d="M109 140q2-17 19-22M230 116q13 6 18 17" fill="none" stroke="#595366" stroke-width="3"/><g id="eyes" stroke="none"><g id="iris"><ellipse cx="144" cy="149" rx="14" ry="13" fill="#eed8bb"/><ellipse cx="144" cy="149" rx="12" ry="13" fill="#874722"/><path d="M135 154q9 10 18 0" fill="none" stroke="#ba7442" stroke-width="3"/><ellipse cx="144" cy="148" rx="7" ry="9" fill="#21131a"/><circle cx="148" cy="144" r="3" fill="white"/></g><use href="#iris" x="72"/></g>
+<path id="shut" stroke="#ffdc9c" visibility="hidden" fill="none" d="M133 149q10 10 20 0M207 149q10 10 20 0"/>
+<path stroke="#a95865" stroke-width="10" d="M119 168h12m98 0h12"/><path fill="none" stroke="#ecd2b8" stroke-width="3" d="M166 170q7 9 14-3q7 12 14 3M103 158l-23-4m23 14l-21 6m175-16l23-4m-23 14l21 6"/><path fill="#ffada8" stroke="#ffada8" d="M176 162h8l-4 4Z"/></g><g transform="translate(46 116)"><path stroke="#ffdf96" stroke-width="1.4" d="M0 -89V0"/><use href="#star"/></g><g id="pirate" stroke="#100f1c" stroke-width="3" stroke-linejoin="round"><ellipse cx="65" cy="279" rx="44" ry="7" fill="#843c53" stroke="none"/>
+<path d="M49 270Q13 282 20 251" stroke-width="11" fill="none" stroke-linecap="round"/>
+<ellipse cx="68" cy="255" rx="29" ry="28" fill="#191922"/>
+<path d="M41 225L38 195L57 207Q68 203 79 207L99 194L96 224C109 264 25 264 41 225" fill="#15151f"/>
+<path fill="#74505e" stroke="none" d="M44 216l-2-13 11 8 M84 211l11-9-3 14"/>
+<g fill="#a5cead" stroke="none"><circle class="pe" cx="54" cy="227" r="6"/><circle class="pe" cx="82" cy="227" r="6"/></g><path d="M54 223v8m28-8v8"/><path stroke="#e8a495" d="M66 233h4l-2 2Z"/><path stroke="#64acaf" stroke-width="5" d="M49 251q19 7 38 0"/><circle cx="68" cy="256" r="4" fill="#fed077" stroke="none"/>
+<g fill="#24232e"><ellipse cx="54" cy="277" rx="11" ry="6"/><ellipse cx="81" cy="277" rx="11" ry="6"/></g></g><text x="68" y="302" text-anchor="middle" fill="#fff5ed" font-size="13" font-weight="bold">Пират</text></svg><span id=say>Лан, я доехал.</span></button>
+<div class=row><div>Сытость<i><b></b></i></div><div>Нежность<i><b style="background:#fc8ca6"></b></i></div><div>Бодрость<i><b style="background:#a4ded6"></b></i></div></div>
+<div class=row><button><span>🍕</span>Пепперони</button><button><span>🫶</span>Обнять</button><button><span>🌙</span>Уложить</button></div>
+<button id=gift><span id=hearts></span><span id=statusTxt></span></button>
+<dialog id=food><strong>Лане от Сумбера</strong>
+<svg viewBox="0 0 240 134"><ellipse cx="120" cy="100" rx="112" ry="31" fill="#b39886"/><ellipse cx="120" cy="94" rx="114" ry="31" fill="#fff" stroke="#598491" stroke-width="4"/><ellipse cx="120" cy="94" rx="100" ry="23" fill="#d2e5e9"/>
+<defs><g id="kh" stroke="#ae7445" fill="#ffdfae" stroke-width="2"><path d="M-8 -45Q-22 -62 0 -57Q23 -63 9 -45C9 -33 42 -27 36 -9C32 9 -32 9 -36 -9C-42 -27 -9 -33 -8 -45Z"/><path d="M-6 -44Q-24 -24 -20 -10M0 -43Q-6 -24 0 -7M5 -44Q25 -22 20 -11" fill="none"/></g>
+</defs><use href="#kh" x="120" y="71"/><use href="#kh" x="56" y="92"/><use href="#kh" x="184" y="92"/><use href="#kh" x="120" y="108"/></svg>
+<p>Лан, это тебе. Я себе пепперони взял.</p><p>Когда увидимся, с меня настоящие хинкали. И сок, я помню.</p><button id=take>Забрать подарок ♥</button></dialog>
+<button id=mail></button><small id=hint>Коснись кота, чтобы погладить</small></main>
+<dialog id=letter><strong id=num></strong><p id=note></p><em>Твой Сумбер</em><div class=row><button id=prev>←</button><button id=closeBtn>Закрыть</button><button id=next>→</button></div><div id=tom></div></dialog>
+<script>
+const $=id=>document.getElementById(id), notes=["Привет! Сегодня Сумбер подарил меня тебе. Сумбер подарил Сумбера. Эээаааыыы... Неважно, в общем. Лапу ставлю, этот самодовольный дурак сейчас стоит рядом с тобой и показывает тебе меня.", "Я перед нашей первой встречей прям репетировал в голове, как с тобой поздороваюсь. Думал, ну дам кулачок или руку пожму. А ты взяла и обняла меня. Знала бы ты, как я тогда обрадовался.", "Киса, ты сегодня уезжаешь. Знаю, что ничего не могу сделать, но все равно грустно, что не могу быть рядом с тобой все это время. Хорошей дороги тебе! :-*", "У пиндосов вчера было Рождество, а у нас сегодня твой первый день в Челябе. Скучаю", "Помнишь, ты встала на поребрик и мы обнялись? Я тогда так старался сделать вид, что совершенно спокойно могу смотреть на тебя с такого расстояния. Нифига я не мог.", "Ты как-то написала мне «я горжусь тобой, правда-правда». Лан, я до сих пор помню даже это «правда-правда». Мне было очень приятно.", "Я бы сейчас с тобой лег, включил какой-нибудь видосик и обнял тебя. А потом мы бы его раз пять перемотали, потому что опять заболтались.", "Если бы мне в начале года показали мою презентацию, которую я сделал тебе, я бы неохотно поверил, что найду такого важного человека. Ну и преза же пиздатая, да", "Солнышко мое, сегодня под бой курантов мне очень захочется тебя поцеловать. Я так рад, что мы успели встретиться в этом году. С наступающим, моя хорошая.", "С Новым годом, сладость! Я вот о чем подумал. Год назад я даже не знал, что ты существуешь, а сейчас сижу и думаю, как бы поскорее тебя увидеть. Очень хочу, чтобы у тебя в этом году все получилось. И чтобы мы с тобой почаще были рядом.", "А расскажи мне сегодня какую-нибудь ерунду, которую ты обычно не рассказываешь, потому что думаешь, что мне будет неинтересно. Мне интересно, Лан.", "Я скучаю. Хочу держать тебя за руки и целовать. Скоро все будет", "А ты знаешь, что в 1745 году Елизавета Петровна велела прислать из Казани тридцать котов для борьбы с мышами?", "Мне очень запомнилось, как ты написала, что рукава твоего свитера пахнут моими руками. Мы с тобой уже разъехались по домам, а я как будто еще чуть-чуть побыл с тобой.", "Еще 4-5 дней. Я так хочу пригласить тебя к себе домой. Познакомлю тебя с Пиратиком, сделаю тебе покушать вкусно, посмотрим много чего, послушаем всякое и просто будем вдвоем", "Лан, я бы хотел как-нибудь показать тебе Кызыл. Уже представляю, как мы идем по городу и я каждые пять минут говорю «а вот тут я жил». И ведь ни разу не совру.", "Может, как-нибудь сходим с тобой в исторический музей? Я еще насчет театра думал. Ни разу не был в театре, но мне очень интересно. Скучаю по тебе, сладость", "Ты мне однажды написала «целуй меня чаще». Я тогда ответил «с удовольствием». Эх, сейчас бы расцеловать тебя всю", "Помнишь, ты сказала, что, когда я беру тебя за руку, твоему сердцу щекотно чу-чу? Я с тех пор иногда об этом думаю, когда мы идем за руку и не только. И улыбаюсь.", "Ланочка моя, я написал это еще в декабре и уже тогда очень ждал нашей встречи. В этот раз я точно знаю, как с тобой поздороваюсь. И это точно не кулачок."]
+let s={start:Date.now(),time:Date.now(),v:[64,77,52],n:0,read:0},d,j
+try{s=JSON.parse(localStorage.topotula||'null')||s}catch{}
+function save(){try{localStorage.topotula=JSON.stringify(s)}catch{$('hint').textContent='Для сохранения открой игру в обычном окне Safari'}}
+function prize(){
+$('hearts').innerHTML=[1,2,3,4,5].map(k=>k===5?'<span id="special" class="'+(s.n>=5&&!s.got?'ready':'')+'">'+(s.n>=5?'♥':'♡')+'</span>':s.n>=k?'♥':'♡').join('')
+$('statusTxt').textContent=s.got?'Твой подарок · посмотреть':s.n>=5?'Открой пятое ♥':'Подарок в пятом ♥'
+}
+$('gift').onclick=()=>{if(s.n>=5){$('take').textContent=s.got?'Закрыть':'Забрать подарок ♥';$('food').showModal()}else $('say').textContent='Покорми или погладь нас еще '+(5-s.n)+' '+([2,3,4].includes(5-s.n)?'раза':'раз')}
+$('take').onclick=()=>{s.got=true;paint();$('food').close()}
+function paint(){prize();let now=Date.now(),date=t=>Math.floor((t+10800000)/86400000)
+d=Math.min(20,Math.max(1,date(now)-date(Date.UTC(2026,11,22,21))+1))
+s.v=s.v.map((x,i)=>Math.max(22,x-Math.max(0,now-s.time)/3600000*[3,2,2.5][i]));s.time=now
+document.querySelectorAll('b').forEach((e,i)=>e.style.width=s.v[i]+'%')
+$('day').textContent='❄ День '+d+' из 20';$('score').textContent='♥ '+s.n+' '+(s.n===1?'сердечко':s.n%10===1&&s.n%100!==11?'сердечко':[2,3,4].includes(s.n%10)&&![12,13,14].includes(s.n%100)?'сердечка':'сердечек')
+$('mail').textContent=(s.read<d?'💌 Новое письмо':'✉ Письма')+' от Сумбера · '+d+'/20';save()}
+const phrases=`как ты, сладость?
+я соскучился вообще-то
+еще погладь пожалуйста
+а за ушком?
+ну какая же ты красивая
+я бы щас тебя расцеловал
+киса, а ты чего не спишь?
+хочу к тебе на ручки
+я тебя обожаю
+а можно я с тобой полежу?
+у меня сердцу щекотно чу чу
+я аж засмущался
+щечки мои не трогай только
+я передумал, трогай
+Лан, дай лапку
+за сектор газа респект
+хы
+я вообще-то серьезный мужчина
+я политолог между прочим
+бля диплом
+опять лег в пять утра
+я сегодня точно лягу пораньше
+я ниче не делал если что
+презентацию какую-нибудь надо?
+а че ты такая красивая сидишь
+я щас покраснею. хотя я черный
+ну все, я растаял
+не смотри на меня так я стесняюсь
+я красивый?
+Лан, а Лан
+Пирата тоже погладь
+Пират, отойди, я с женщиной разговариваю
+мы тут посовещались и решили, что скучаем
+а ты знаешь про барона Унгерна?
+Лан, а как ты относишься к НЭПу?
+а вот при Столыпине…
+хочешь расскажу про распад Югославии?
+Ваше Императорское Величество!
+предлагаю перенести столицу в Югорск
+Лан, у меня есть теория насчет 1917 года
+а ты знаешь почему пала Византия?
+щас я тебе быстренько объясню. минут 40
+ладно, про историю потом. целую
+а покажи свои глазки
+я сегодня во сне тебя видел
+а ты чего такая хорошая то
+ты покушала сегодня?
+тепло оделась хоть?
+настоящий Сумбер тоже по тебе скучает
+между нами говоря, настоящий Сумбер от тебя без ума`.split(String.fromCharCode(10))
+const cats='мяу|мрррр|мяяяу|мяв|мур мур мур|мр?|мяу мяу|мииииу|мррррррррррр|мявк|...мяу?|МЯУ|мя|пырпырпырпыр|мрмрмрмр'.split('|')
+function pick(pool,prev){let choices=pool.filter(x=>x!==prev);return choices[Math.floor(Math.random()*choices.length)]}
+function talk(){
+s.last=s.last===phrases[12]?phrases[13]:pick(phrases.filter((_,k)=>k!==13),s.last)
+return s.last}
+function meow(){
+s.punk=!s.punk&&Math.random()<.01
+s.sound=s.punk?'Я ПАНК ЭЩКЕРЕЕЕЕ':pick(cats,s.sound)
+return s.sound}
+let timer
+function act(i,small=false){
+paint();s.v[i]=Math.min(100,s.v[i]+24);s.n++
+let msg=small?meow():i===1?talk():pick(i===0?['о, пепперони','вот это я понимаю','последний кусок. честно']:['я на пять минут','опять лег в пять…','если что, я не сплю'],$('say').textContent)
+let secret=small&&s.punk
+$('say').textContent=msg
+$('say').classList.toggle('punk',secret)
+paint()
+clearTimeout(timer)
+function eyes(shut){$('eyes').style.visibility=shut?'hidden':'visible';$('shut').style.visibility=shut?'visible':'hidden'}
+eyes(!small)
+timer=setTimeout(()=>eyes(false),i===2?7000:750)
+let pet=$(small?'pirate':'kit')
+if(pet.animate){
+pet.animate((secret?[[0,0],[0,-26],[-5,-20],[5,-18],[-5,-14],[4,-9],[0,0]]:[[0,0],[0,-8],[0,0]]).map(([x,y])=>({transform:'translate('+x+'px,'+y+'px)'})),secret?720:320)
+document.querySelectorAll('.pe').forEach(e=>{e.getAnimations?.().forEach(a=>a.cancel());if(secret)e.animate([{transform:'scale(1)'},{transform:'scale(1.95)',offset:.15},{transform:'scale(1.95)',offset:.85},{transform:'scale(1)'}],1000)})
+}}
+document.querySelectorAll('main .row button').forEach((e,i)=>e.onclick=()=>act(i))
+$('room').onclick=e=>{let r=$('room').getBoundingClientRect(),x=(e.clientX-r.left)*360/r.width,y=(e.clientY-r.top)*330/r.height;act(1,!!e.target.closest('#pirate')||(x>5&&x<108&&y>190&&y<310))}
+function stamp(k){return k<10?(22+k)+' декабря':(k-9)+' января'}
+function show(){$('letter').scrollTop=0;s.read=Math.max(s.read,j);paint(); $('num').textContent=stamp(j)+' · '+j+' из 20';$('note').textContent=notes[j-1];$('prev').disabled=j===1;$('next').disabled=j===d;$('tom').textContent=d<20?'Следующее письмо откроется в полночь по Москве':'Все 20 писем у тебя ♥'}
+$('mail').onclick=()=>{paint();j=Math.min(d,s.read+1);s.read=Math.max(j,s.read);paint();show();$('letter').showModal()};$('prev').onclick=()=>{j--;show()};$('next').onclick=()=>{j++;show()};$('closeBtn').onclick=()=>$('letter').close();paint();setInterval(paint,30000)
+</script></html>
